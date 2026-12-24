@@ -19,19 +19,22 @@ jobs:
           GH_REPO: ${{ github.repository }}
         run: |
           set -euo pipefail
-          gh api "repos/$GH_REPO/git/blobs/c0318be476f5c6a14a41df879b9b0dd45166ff11" --jq .content | base64 -d > LidStay.dmg
-          echo "252339d48dc9ba89e526782c82d704d94a3bbd11d291bedc50afb71d7d294f14  LidStay.dmg" > SHA256SUMS.txt
+          gh api "repos/$GH_REPO/git/blobs/080d75ddd701650bd5436e48cfc8c28502fbaca9" --jq .content | base64 -d > LidStay.dmg
+          echo "33a76457aea6e53303c067b9b7e923fa570d3391544187d4eecfc1be30e4fc41  LidStay.dmg" > SHA256SUMS.txt
           sha256sum -c SHA256SUMS.txt
           cat > notes.md <<'NOTES'
           Apple Silicon · macOS 14+ · 简体中文 / 繁體中文（香港） / English
 
-          - 首次使用引导和自定义保活时间（1 分钟至 24 小时）。
-          - 菜单显示合盖状态和热状态。可选合盖自动熄屏，检测到外接显示器时跳过。
-          - 升级前请停止保活并退出旧版。打开 LidStay.dmg，将应用拖到「应用程序」。如菜单提示服务需更新，请点击一键修复并由管理员授权。
-          - 合盖时请接电，保持电量高于 15% 并确保通风。装包前请停止保活，确认电脑已睡眠。
+          **修复菜单栏图标在重新接电后仍显示警告的问题。**
 
-          Download **LidStay.dmg** and drag the app to Applications. Stop Keep Awake and quit before upgrading. Use Repair Service if prompted. Closed-lid mode requires external power, administrator approval and adequate ventilation.
+          - 正常拔电并成功解除保活后，不再显示故障图标。快速重新接电时，迟到的断电成功提示不会覆盖当前状态。
+          - 合盖服务修复成功和定时安全提醒不再触发警告图标。未确认恢复休眠等实际异常仍会显示警告。
+          - 接电自动保活设置保持不变。升级前请停止保活并退出旧版。安装后若提示服务需更新，请从菜单修复并由管理员授权。
+
+          **Fixed a stale menu bar warning after reconnecting power.** Successful releases, service repairs and routine reminders no longer trigger a warning icon. Unconfirmed sleep restoration still shows a warning. Automatic activation preferences are unchanged.
+
+          Quit LidStay before upgrading. Drag LidStay into Applications and repair the service if prompted.
 
           预览版采用临时签名，未经 Apple 公证。Ad-hoc signed preview, not notarized by Apple.
           NOTES
-          gh release create v0.3.4 --target "$GITHUB_SHA" --title "LidStay 0.3.4" --notes-file notes.md LidStay.dmg SHA256SUMS.txt
+          gh release create v0.3.5 --target "$GITHUB_SHA" --title "LidStay 0.3.5" --notes-file notes.md LidStay.dmg SHA256SUMS.txt
