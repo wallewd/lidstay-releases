@@ -19,26 +19,29 @@ jobs:
           GH_REPO: ${{ github.repository }}
         run: |
           set -euo pipefail
-          gh api "repos/$GH_REPO/git/blobs/28813d14a07ed3ebb089a2c6e24b855f92367af4" --jq .content | base64 -d > LidStay.dmg
-          echo "4d23ec6c591153c96973aebb3f6860e80f91201961506a8810c3d7ba6f31d3f0  LidStay.dmg" > SHA256SUMS.txt
+          gh api "repos/$GH_REPO/git/blobs/acfb28474459c30b25893e37368fdc1168bf3b45" --jq .content | base64 -d > LidStay.dmg
+          echo "b46a55d20bbf534c401dc87b66010246da5f562ec436ca020982228bdb863063  LidStay.dmg" > SHA256SUMS.txt
           sha256sum -c SHA256SUMS.txt
           cat > notes.md <<'NOTES'
           Apple Silicon · macOS 14+ · 简体中文 / 繁體中文（香港） / English
 
-          **合盖自动熄屏**
+          **菜单圆角与屏幕常亮**
 
-          - 移除了「合盖时自动熄屏」开关。合盖保活生效且只有内置屏幕在线并亮着时，LidStay 会自动请求熄屏。升级后，旧版中手动关闭此选项的用户也会采用这一行为。
-          - 连接外接显示器或无法确认显示器配置时，LidStay 会跳过自动全局熄屏，内屏由 macOS 管理。合盖锁屏偏好保持不变。
+          - 修复菜单圆角外露白边的问题。切换语言或菜单高度变化时，背景遮罩会随之调整。
+          - 仅开盖保活时，合盖暂停会保留常亮选择，重新开盖后按原设置恢复。
+          - 手动熄屏失败时不再误开常亮。更新了常亮提示，说明外接显示器的行为。
 
-          **合蓋自動熄屏**
+          **選單圓角與螢幕常亮**
 
-          - 已移除「合蓋時自動關閉螢幕」開關。合蓋保持喚醒生效，而且只有內置螢幕在線並亮着時，LidStay 會自動要求熄屏。即使舊版曾關閉此選項，升級後亦會套用此行為。
-          - 接駁外置螢幕或無法確認螢幕配置時，LidStay 不會自動關閉所有螢幕，內置螢幕由 macOS 管理。合蓋鎖定偏好維持不變。
+          - 修正選單圓角露出白邊的問題。切換語言或選單高度改變時，背景遮罩會隨之調整。
+          - 僅在開蓋時保持喚醒的情況下，合蓋暫停會保留常亮選擇，重新開蓋後按原設定恢復。
+          - 手動關閉螢幕失敗時，不會誤啟常亮。已更新提示，說明外置螢幕的運作方式。
 
-          **Automatic display sleep on lid close**
+          **Menu corners and Keep Display On**
 
-          - The separate display sleep toggle has been removed. When closed-lid operation is active and only the built-in display is online and awake, LidStay automatically requests display sleep. This also applies if you turned off the option in a previous version.
-          - With an external display connected or an uncertain display configuration, LidStay skips automatic system-wide display sleep and leaves the built-in display to macOS. Your screen lock preferences are unchanged.
+          - Fixed white edges around the menu corners. The background mask now resizes when the language or menu height changes.
+          - In open-lid-only mode, closing the lid pauses Keep Display On and preserves your choice for when you reopen it.
+          - A failed manual display sleep request no longer turns on Keep Display On. The updated tooltip explains how external displays are handled.
 
           升级前请停止保活并退出旧版。将 LidStay 拖入「应用程序」，如提示更新服务，请按提示修复。
 
@@ -46,4 +49,4 @@ jobs:
 
           预览版采用临时签名，未经 Apple 公证。Ad-hoc signed preview, not notarized by Apple.
           NOTES
-          gh release create v0.3.7 --target "$GITHUB_SHA" --title "LidStay 0.3.7" --notes-file notes.md LidStay.dmg SHA256SUMS.txt
+          gh release create v0.3.8 --target "$GITHUB_SHA" --title "LidStay 0.3.8" --notes-file notes.md LidStay.dmg SHA256SUMS.txt
