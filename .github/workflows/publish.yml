@@ -19,29 +19,26 @@ jobs:
           GH_REPO: ${{ github.repository }}
         run: |
           set -euo pipefail
-          gh api "repos/$GH_REPO/git/blobs/997ee5f9afa5293d58f5757635d3a744f5a0b89d" --jq .content | base64 -d > LidStay.dmg
-          echo "d44c0328c9b94389e53fcaf96b52268d0df21f7c4c3559df5eb72dc94a039eb3  LidStay.dmg" > SHA256SUMS.txt
+          gh api "repos/$GH_REPO/git/blobs/28813d14a07ed3ebb089a2c6e24b855f92367af4" --jq .content | base64 -d > LidStay.dmg
+          echo "4d23ec6c591153c96973aebb3f6860e80f91201961506a8810c3d7ba6f31d3f0  LidStay.dmg" > SHA256SUMS.txt
           sha256sum -c SHA256SUMS.txt
           cat > notes.md <<'NOTES'
           Apple Silicon · macOS 14+ · 简体中文 / 繁體中文（香港） / English
 
-          **合盖熄屏与外接显示器**
+          **合盖自动熄屏**
 
-          - 合盖保活已生效且只有内置屏幕亮着时，LidStay 会立即请求熄屏，必要时约半秒后再试一次。重新开盖会取消待执行的请求。
-          - 连接外接屏或无法确认显示器配置时，LidStay 不会自动执行全局熄屏。合盖时暂存常亮选择，内屏已休眠或离线、外屏处于活动状态时可继续保持常亮。
-          - 新增「外接屏工作时跳过锁屏」，默认关闭。虚拟显示器也可能触发此选项。若需每次合盖都请求锁屏，请保持该选项关闭。
+          - 移除了「合盖时自动熄屏」开关。合盖保活生效且只有内置屏幕在线并亮着时，LidStay 会自动请求熄屏。升级后，旧版中手动关闭此选项的用户也会采用这一行为。
+          - 连接外接显示器或无法确认显示器配置时，LidStay 会跳过自动全局熄屏，内屏由 macOS 管理。合盖锁屏偏好保持不变。
 
-          **合蓋熄屏與外置螢幕**
+          **合蓋自動熄屏**
 
-          - 確認合蓋保活生效且只有內置螢幕亮着時，立即要求熄屏，必要時約半秒後再試一次。重新開蓋會取消待執行的要求。
-          - 接駁外置螢幕或無法確認螢幕配置時，不會自動關閉所有螢幕。合蓋期間保留常亮選擇。
-          - 「外置螢幕運作時略過鎖定」預設關閉。虛擬螢幕亦可能觸發此選項。
+          - 已移除「合蓋時自動關閉螢幕」開關。合蓋保持喚醒生效，而且只有內置螢幕在線並亮着時，LidStay 會自動要求熄屏。即使舊版曾關閉此選項，升級後亦會套用此行為。
+          - 接駁外置螢幕或無法確認螢幕配置時，LidStay 不會自動關閉所有螢幕，內置螢幕由 macOS 管理。合蓋鎖定偏好維持不變。
 
-          **Lid close and external displays**
+          **Automatic display sleep on lid close**
 
-          - With closed-lid operation confirmed and only the built-in display online and awake, LidStay requests display sleep immediately and retries once if needed. Reopening the lid cancels pending requests.
-          - Automatic display sleep is skipped when an external display is connected or the display configuration is uncertain. Keep Display On remembers your choice for the current session.
-          - Skipping lock with an active external display is optional and off by default. Virtual displays may also count.
+          - The separate display sleep toggle has been removed. When closed-lid operation is active and only the built-in display is online and awake, LidStay automatically requests display sleep. This also applies if you turned off the option in a previous version.
+          - With an external display connected or an uncertain display configuration, LidStay skips automatic system-wide display sleep and leaves the built-in display to macOS. Your screen lock preferences are unchanged.
 
           升级前请停止保活并退出旧版。将 LidStay 拖入「应用程序」，如提示更新服务，请按提示修复。
 
@@ -49,4 +46,4 @@ jobs:
 
           预览版采用临时签名，未经 Apple 公证。Ad-hoc signed preview, not notarized by Apple.
           NOTES
-          gh release create v0.3.6 --target "$GITHUB_SHA" --title "LidStay 0.3.6" --notes-file notes.md LidStay.dmg SHA256SUMS.txt
+          gh release create v0.3.7 --target "$GITHUB_SHA" --title "LidStay 0.3.7" --notes-file notes.md LidStay.dmg SHA256SUMS.txt
