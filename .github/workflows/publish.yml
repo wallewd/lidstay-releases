@@ -19,34 +19,30 @@ jobs:
           GH_REPO: ${{ github.repository }}
         run: |
           set -euo pipefail
-          gh api "repos/$GH_REPO/git/blobs/acfb28474459c30b25893e37368fdc1168bf3b45" --jq .content | base64 -d > LidStay.dmg
-          echo "b46a55d20bbf534c401dc87b66010246da5f562ec436ca020982228bdb863063  LidStay.dmg" > SHA256SUMS.txt
+          gh api "repos/$GH_REPO/git/blobs/3e60f9ddbe133b83468f68c18bcb588fb9697aad" --jq .content | base64 -d > LidStay.dmg
+          echo "119074f433488a3add8907ffc3ba5640aa4964401e6843b6ea6febd2441303b8  LidStay.dmg" > SHA256SUMS.txt
           sha256sum -c SHA256SUMS.txt
           cat > notes.md <<'NOTES'
           Apple Silicon · macOS 14+ · 简体中文 / 繁體中文（香港） / English
 
-          **菜单圆角与屏幕常亮**
+          **电池运行与断电续航**
 
-          - 修复菜单圆角外露白边的问题。切换语言或菜单高度变化时，背景遮罩会随之调整。
-          - 仅开盖保活时，合盖暂停会保留常亮选择，重新开盖后按原设置恢复。
-          - 手动熄屏失败时不再误开常亮。更新了常亮提示，说明外接显示器的行为。
+          - 升级前请停止保活并退出旧版。将 LidStay 拖入「应用程序」，使用合盖运行的用户请先在「偏好设置 → 高级」更新合盖服务。
+          - 「偏好设置 → 安全保护 → 允许电池运行」默认关闭。开启后，包括「接电时保持」在内的所有模式均可使用电池。电量和温度符合条件时，拔电和来电会保留当前会话，倒计时继续。
+          - 电池供电时默认在 20% 停止，可选 15%、20%、30%、40% 或 50%。合盖运行时请保持通风，切勿放入包内。
 
-          **選單圓角與螢幕常亮**
+          **使用電池及斷電後繼續運行**
 
-          - 修正選單圓角露出白邊的問題。切換語言或選單高度改變時，背景遮罩會隨之調整。
-          - 僅在開蓋時保持喚醒的情況下，合蓋暫停會保留常亮選擇，重新開蓋後按原設定恢復。
-          - 手動關閉螢幕失敗時，不會誤啟常亮。已更新提示，說明外置螢幕的運作方式。
+          - 升級前請停止保持喚醒並退出舊版。將 LidStay 拖入「應用程式」，使用合蓋運行的用戶請先在「設定 → 進階」更新合蓋服務。
+          - 「允許使用電池運行」預設關閉。開啟後，所有模式均可使用電池。電量和溫度符合條件時，拔除或重新接駁電源均會保留目前的工作階段及倒數計時。
+          - 使用電池時預設在 20% 停止，可選 15%、20%、30%、40% 或 50%。合蓋運行時請保持通風，切勿放入袋內。
 
-          **Menu corners and Keep Display On**
+          **Battery operation and power interruptions**
 
-          - Fixed white edges around the menu corners. The background mask now resizes when the language or menu height changes.
-          - In open-lid-only mode, closing the lid pauses Keep Display On and preserves your choice for when you reopen it.
-          - A failed manual display sleep request no longer turns on Keep Display On. The updated tooltip explains how external displays are handled.
-
-          升级前请停止保活并退出旧版。将 LidStay 拖入「应用程序」，如提示更新服务，请按提示修复。
-
-          Stop Keep Awake and quit LidStay before upgrading. Drag LidStay into Applications and repair the service if prompted.
+          - Stop Keep Awake and quit the previous version. Drag LidStay into Applications. For closed-lid use, update the helper in Settings → Advanced before starting a session.
+          - Allow battery operation is off by default. Enable it under Safety to keep sessions and timers running through power changes in all modes, including While Plugged In, when charge and thermal conditions permit.
+          - The default battery cutoff is 20%. Choose 15%, 20%, 30%, 40% or 50%. Keep your Mac ventilated and out of bags while running with the lid closed.
 
           预览版采用临时签名，未经 Apple 公证。Ad-hoc signed preview, not notarized by Apple.
           NOTES
-          gh release create v0.3.8 --target "$GITHUB_SHA" --title "LidStay 0.3.8" --notes-file notes.md LidStay.dmg SHA256SUMS.txt
+          gh release create v0.3.9 --target "$GITHUB_SHA" --title "LidStay 0.3.9" --notes-file notes.md LidStay.dmg SHA256SUMS.txt
