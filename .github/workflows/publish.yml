@@ -19,30 +19,30 @@ jobs:
           GH_REPO: ${{ github.repository }}
         run: |
           set -euo pipefail
-          gh api "repos/$GH_REPO/git/blobs/3e60f9ddbe133b83468f68c18bcb588fb9697aad" --jq .content | base64 -d > LidStay.dmg
-          echo "119074f433488a3add8907ffc3ba5640aa4964401e6843b6ea6febd2441303b8  LidStay.dmg" > SHA256SUMS.txt
+          gh api "repos/$GH_REPO/git/blobs/227f7e6509dd8dc0a38c9130e60d626a7e7723b4" --jq .content | base64 -d > LidStay.dmg
+          echo "836541955c14566f9762e81a8b3629bb2f9e76f62e9b71d6748fa2c42a9e1df3  LidStay.dmg" > SHA256SUMS.txt
           sha256sum -c SHA256SUMS.txt
           cat > notes.md <<'NOTES'
           Apple Silicon · macOS 14+ · 简体中文 / 繁體中文（香港） / English
 
-          **电池运行与断电续航**
+          **从菜单栏直接退出**
 
-          - 升级前请停止保活并退出旧版。将 LidStay 拖入「应用程序」，使用合盖运行的用户请先在「偏好设置 → 高级」更新合盖服务。
-          - 「偏好设置 → 安全保护 → 允许电池运行」默认关闭。开启后，包括「接电时保持」在内的所有模式均可使用电池。电量和温度符合条件时，拔电和来电会保留当前会话，倒计时继续。
-          - 电池供电时默认在 20% 停止，可选 15%、20%、30%、40% 或 50%。合盖运行时请保持通风，切勿放入包内。
+          右键点击菜单栏的 LidStay 图标，即可在菜单底部选择「退出」（⌘Q）。保活期间退出仍会先请你确认，然后解除保活请求。
 
-          **使用電池及斷電後繼續運行**
+          升级前请停止保活并退出旧版，将新版拖入「应用程序」。如提示合盖服务需要更新，请在「偏好设置 → 高级」中更新。
 
-          - 升級前請停止保持喚醒並退出舊版。將 LidStay 拖入「應用程式」，使用合蓋運行的用戶請先在「設定 → 進階」更新合蓋服務。
-          - 「允許使用電池運行」預設關閉。開啟後，所有模式均可使用電池。電量和溫度符合條件時，拔除或重新接駁電源均會保留目前的工作階段及倒數計時。
-          - 使用電池時預設在 20% 停止，可選 15%、20%、30%、40% 或 50%。合蓋運行時請保持通風，切勿放入袋內。
+          **從選單列直接結束**
 
-          **Battery operation and power interruptions**
+          在選單列的 LidStay 圖示上按右鍵，即可在選單底部選擇「結束」（⌘Q）。保持喚醒期間結束程式，仍會先請你確認，再解除保持喚醒要求。
 
-          - Stop Keep Awake and quit the previous version. Drag LidStay into Applications. For closed-lid use, update the helper in Settings → Advanced before starting a session.
-          - Allow battery operation is off by default. Enable it under Safety to keep sessions and timers running through power changes in all modes, including While Plugged In, when charge and thermal conditions permit.
-          - The default battery cutoff is 20%. Choose 15%, 20%, 30%, 40% or 50%. Keep your Mac ventilated and out of bags while running with the lid closed.
+          升級前請停止保持喚醒並結束舊版，將新版拖入「應用程式」。如提示需要更新合蓋服務，請前往「設定 → 進階」更新。
+
+          **Quit from the menu bar**
+
+          Right-click the LidStay menu bar icon and choose Quit (⌘Q) at the bottom of the menu. If Keep Awake is active, LidStay asks for confirmation before releasing its requests and quitting.
+
+          Stop Keep Awake and quit the previous version before dragging the new app into Applications. If prompted, update the closed-lid helper in Settings → Advanced.
 
           预览版采用临时签名，未经 Apple 公证。Ad-hoc signed preview, not notarized by Apple.
           NOTES
-          gh release create v0.3.9 --target "$GITHUB_SHA" --title "LidStay 0.3.9" --notes-file notes.md LidStay.dmg SHA256SUMS.txt
+          gh release create v0.3.10 --target "$GITHUB_SHA" --title "LidStay 0.3.10" --notes-file notes.md LidStay.dmg SHA256SUMS.txt
